@@ -274,7 +274,11 @@ optional argument."
             (defalias name
               (lambda ()
                 (interactive)
-                (exwm-workspace-switch-create (car `(,idx))))
+                (let ((ws (car `(,idx))))
+                  (if (eql exwm-workspace-current-index ws)
+                    (>>-exwm/swap-last-buffer)
+                    ;; else
+                    (exwm-workspace-switch-create ws))))
               doc))))
       (number-sequence 0 9)))
 
