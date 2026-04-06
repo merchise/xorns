@@ -76,6 +76,7 @@
 
 * Misc
 
+- [ ] Check how to use =fd=.
 - [ ] Open ="*scratch*"= on a new workspace.
 - [ ] Use manu's configuration file to resolve some configuration issues and
   make new definitions.
@@ -129,6 +130,7 @@
 
 * Improve EXWM
 
+- [ ] Move =mini-modeline= [[file:~/work/emacs/xorns/horns/xorns-mode-line.el::when (featurep 'exwm][configuration]] to EXWM module.
 - [ ] Check why [[file:~/.emacs.d/elpa/exwm-0.28/exwm.el][EXWM]] has a new "Kill terminal?" prompt.
 - [ ] Check [[https://wiki.archlinux.org/title/EXWM][Use of multi-monitor on EXWM]].
 - [ ] Check [[help:browse-url-at-point][browse-url-at-point]] use.
