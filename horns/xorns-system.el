@@ -83,6 +83,7 @@
   :ensure t
   :after grep
   :commands transient-get-value rg-run rg-project-root rg-read-pattern
+  :functions transient-args
   :init
   (defvar >>=|rg/max-columns 512
     "Override value for `--max-columns' option.")
