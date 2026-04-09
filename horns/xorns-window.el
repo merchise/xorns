@@ -761,10 +761,7 @@ special type `init' can be used for initial configuration."
   "Switch to the next tab/buffer."
   (interactive)
   (or
-    (and
-      tab-line-mode
-      (tab-line-switch-to-next-tab))
-    (>>=call? '>>=exwm/send-last-key)
+    (and tab-line-mode (tab-line-switch-to-next-tab))
     (next-buffer)))
 
 
@@ -772,10 +769,7 @@ special type `init' can be used for initial configuration."
   "Switch to the previous tab/buffer."
   (interactive)
   (or
-    (and
-      tab-line-mode
-      (tab-line-switch-to-prev-tab))
-    (>>=call? '>>=exwm/send-last-key)
+    (and tab-line-mode (tab-line-switch-to-prev-tab))
     (previous-buffer)))
 
 

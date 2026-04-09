@@ -275,9 +275,7 @@ optional argument."
               (lambda ()
                 (interactive)
                 (let ((ws (car `(,idx))))
-                  (if (eql exwm-workspace-current-index ws)
-                    (>>-exwm/swap-last-buffer)
-                    ;; else
+                  (unless (eql exwm-workspace-current-index ws)
                     (exwm-workspace-switch-create ws))))
               doc))))
       (number-sequence 0 9)))

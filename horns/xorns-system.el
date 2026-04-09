@@ -193,8 +193,6 @@ INITIAL-DIRECTORY (the root directory for search)."
   :custom
   (which-key-max-description-length 38)
   :config
-  (when (and (featurep 'exwm) (eq which-key-popup-type 'frame))
-    (setq which-key-popup-type 'side-window))
   (when (>>=real-symbol this)
     (setq
       which-key-popup-type 'side-window

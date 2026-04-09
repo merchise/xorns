@@ -17,8 +17,6 @@
 ;; - Set `ibuffer' groups.
 ;; - Functionality to force `*scratch*' buffer.
 
-;; TODO: change `ibuffer-visit-buffer' to preserve frame if `exwm' is active.
-
 ;; Enjoy!
 
 
