@@ -511,9 +511,19 @@ optional argument."
         (setq >>-exwm/systemtray-width width)
         (run-hooks 'exwm-systemtray-update-hook))))
 
+  (defun >>-exwm/update-modeline-padding ()
+    "Update mode-line right padding if necessary to make room for tray icons."
+    (when (featurep 'mini-modeline)
+      (defvar mini-modeline-right-padding)    ; avoid warning
+      (setq mini-modeline-right-padding
+        (+
+          (>>=get-original-value mini-modeline-right-padding)
+          (round (/ (float >>-exwm/systemtray-width) (frame-char-width)))))))
+
   (defun >>-exwm/systemtray--init ()
     "Advice for `exwm-systemtray--init' to initialize system tray module."
     (>>-exwm/startup-applications)
+    (add-hook 'exwm-systemtray-update-hook '>>-exwm/update-modeline-padding)
     (when-let ((color (>>-exwm/mini-modeline-background-color)))
       ;; this should only happen if `mini-modeline' is configured.
       (setq exwm-systemtray-background-color color)

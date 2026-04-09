@@ -100,14 +100,6 @@
     ;; Hide all minor modes from the mode-line
     (rm-blacklist "")
     :config
-    (when (featurep 'exwm)
-      (add-hook 'exwm-systemtray-update-hook
-        (lambda ()
-          (when-let ((pixels (bound-and-true-p >>-exwm/systemtray-width)))
-            (setq mini-modeline-right-padding
-              (+
-                (>>=get-original-value mini-modeline-right-padding)
-                (round (/ (float pixels) (frame-char-width)))))))))
     (mini-modeline-mode +1)))
 
 
