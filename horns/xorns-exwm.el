@@ -94,10 +94,6 @@ Value could be a function receiving an unique argument string; or nil to use
   "Pairs of (KEY . URL) to be used with `browse-url'.")
 
 
-(defvar >>=|exwm/switch-to-buffer-preserve-frame t
-  "Preserve frame when switching to `exwm' buffers.")
-
-
 (defvar >>=|exwm/class-name-mapping '()    ; TODO: ("virtualbox" . "vm")
   "Patterns to rename an `exwm' buffer using the class-name of the X Server.
 Each `car' will be a regex to match the windows class-name, and the `cdr' the
@@ -236,6 +232,7 @@ optional argument."
 
 (defun >>-exwm/get-x-window (buffer)
   "Internal function to get a visible window displaying an `exwm' BUFFER."
+  ;; deprecated
   (when-let ((buf (get-buffer buffer)))
     (when (eq (>>=buffer-major-mode buf) 'exwm-mode)
       (get-buffer-window buf t))))
@@ -434,12 +431,6 @@ optional argument."
     (when >>=|exwm/browse-url-workspace
       (exwm-workspace-switch-create >>=|exwm/browse-url-workspace)))
 
-  (defun >>-exwm/switch-to-buffer (buffer &optional norecord _)
-    "Before advice to switch workspace if BUFFER is `exwm-mode'."
-    (when (and >>=|exwm/switch-to-buffer-preserve-frame (not norecord))
-      (when-let ((window (>>-exwm/get-x-window buffer)))
-        (exwm-workspace-switch (window-frame window)))))
-
   (defun >>-exwm/save-buffer (&optional _)
     "Before advice to save current buffer."
     (when (eq major-mode 'exwm-mode)
@@ -448,7 +439,6 @@ optional argument."
 
   (advice-add '>>=bind-global-key :override '>>-exwm/input-set-key)
   (advice-add 'browse-url :before '>>-exwm/browse-url)
-  (advice-add 'switch-to-buffer :before '>>-exwm/switch-to-buffer)
   (advice-add 'save-buffer :before-until '>>-exwm/save-buffer)
 
   (>>=bind-global-keys
