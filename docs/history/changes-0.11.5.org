@@ -1,0 +1,7 @@
+#+TITLE: Changes in release 0.11.5
+
+* The frame is no longer preserved when switching to `exwm` buffers.
+* Simplify use of 'EXWM' references from external modules.
+* Avoid some compile warnings.
+* Move 'mini-modeline' padding adjust for 'system-tray' to EXWM module.
+* Improve EXWM workspace switch command.
